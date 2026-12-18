@@ -5,11 +5,11 @@
 extra_commands="checkconfig"
 extra_started_commands="reload"
 
-: ${SSHD_CONFDIR:=${RC_PREFIX%/}/etc/ssh}
+: ${SSHD_CONFDIR:=/etc/ssh}
 : ${SSHD_CONFIG:=${SSHD_CONFDIR}/sshd_config}
-: ${SSHD_PIDFILE:=${RC_PREFIX%/}/run/${SVCNAME}.pid}
-: ${SSHD_BINARY:=${RC_PREFIX%/}/usr/sbin/sshd}
-: ${SSHD_KEYGEN_BINARY:=${RC_PREFIX%/}/usr/bin/ssh-keygen}
+: ${SSHD_PIDFILE:=/run/${SVCNAME}.pid}
+: ${SSHD_BINARY:=/usr/sbin/sshd}
+: ${SSHD_KEYGEN_BINARY:=/usr/bin/ssh-keygen}
 
 command="${SSHD_BINARY}"
 pidfile="${SSHD_PIDFILE}"
@@ -39,7 +39,7 @@ depend() {
 		if [ -n "${warn_addr}" ] ; then
 			need net
 			ewarn "You are binding an interface in ListenAddress statement in your sshd_config!"
-			ewarn "You must add rc_need=\"net.FOO\" to your ${RC_PREFIX%/}/etc/conf.d/sshd"
+			ewarn "You must add rc_need=\"net.FOO\" to your /etc/conf.d/sshd"
 			ewarn "where FOO is the interface(s) providing the following address(es):"
 			ewarn "${warn_addr}"
 		fi
@@ -47,7 +47,7 @@ depend() {
 }
 
 checkconfig() {
-	checkpath --mode 0755 --directory "${RC_PREFIX%/}/var/empty"
+	checkpath --mode 0755 --directory "/var/empty"
 
 	if [ ! -e "${SSHD_CONFIG}" ] ; then
 		eerror "You need an ${SSHD_CONFIG} file to run sshd"
