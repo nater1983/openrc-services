@@ -2,6 +2,8 @@
 
 # this is the elogind executable
 ELOGIND_EXEC="/@libdir@/elogind/elogind"
+ELOGIND-USERDB_EXEC="/@libdir@/elogind/elogind-userdb"
 
 # this is where elogind will store its pid file
 ELOGIND_PIDFILE="/run/elogind.pid"
+ELOGIND-USERDB_PIDFILE="/run/elogind-userdbd.pid"
