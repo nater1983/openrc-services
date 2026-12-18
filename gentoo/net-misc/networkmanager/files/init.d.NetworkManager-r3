@@ -28,11 +28,17 @@ start() {
 		--exec /usr/sbin/NetworkManager -- --pid-file /run/NetworkManager/NetworkManager.pid
 	local _retval=$?
 	eend "${_retval}"
-	if [ "x${_retval}" = 'x0' ] && ! nm-online -t "${INACTIVE_TIMEOUT}"; then
-		einfo "Marking NetworkManager as inactive. It will automatically be marked"
-		einfo "as started after a network connection has been established."
-		mark_service_inactive
+
+	if [ "x${_retval}" = 'x0' ]; then
+		if yesno "${WAIT_UNTIL_ONLINE}"; then
+			nm-online
+		elif ! nm-online -t "${INACTIVE_TIMEOUT}"; then
+			einfo "Marking NetworkManager as inactive. It will automatically be marked"
+			einfo "as started after a network connection has been established."
+			mark_service_inactive
+		fi
 	fi
+
 	return "${_retval}"
 }
 
