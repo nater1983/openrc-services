@@ -4,6 +4,7 @@
 
 depend() {
     need dbus
+    need cgroups
 
     # Make sure elogind is up before xdm starts any dm
     before xdm
