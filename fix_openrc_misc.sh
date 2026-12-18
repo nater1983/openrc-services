@@ -5,8 +5,8 @@ DESTDIR=$1
 SYSCONFDIR=${SYSCONFDIR:-etc}
 
 # bitlbee
-_p1='s|need logger net|need net\n	use logger|'
-sed -e "${_p1}" -i "${DESTDIR}/${SYSCONFDIR}/init.d/bitlbee"
+#_p1='s|need logger net|need net\n	use logger|'
+#sed -e "${_p1}" -i "${DESTDIR}/${SYSCONFDIR}/init.d/bitlbee"
 
 # cups
 _p1='s|lp:lpadmin|daemon:sys|'
