@@ -17,7 +17,7 @@ start_pre() {
 }
 
 start() {
-    ebegin "Checking ZRAM configuration"
+    ebegin "Checking NetworkManager configuration"
     [ -z "$container" ] && [ -r /etc/default/networkmanager ] || return 0
     . /etc/default/networkmanager
 	
