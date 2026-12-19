@@ -12,11 +12,6 @@ depend() {
     use logger
 }
 
-userdbd_running() {
-    [ -f "${USERDBD_PIDFILE}" ] || return 1
-    kill -0 "$(cat "${USERDBD_PIDFILE}")" 2>/dev/null
-}
-
 start() {
     if [ -x "${ELOGIND_EXEC}" ]; then
         checkpath -d -m 0755 /run/user
@@ -51,30 +46,9 @@ start() {
 
         eend $?
     fi
-
-    # Start elogind-userdbd if needed.
-    if [ -x "${USERDBD_EXEC}" ] && ! userdbd_running; then
-        ebegin "Starting elogind-userdbd"
-        "${USERDBD_EXEC}" &
-        echo $! > "${USERDBD_PIDFILE}"
-        eend $?
-    fi
 }
 
 stop() {
-    # Stop elogind-userdbd using its PID file.
-    if [ -f "${USERDBD_PIDFILE}" ]; then
-        ebegin "Stopping elogind-userdbd"
-        kill "$(cat "${USERDBD_PIDFILE}")" 2>/dev/null
-        rm -f "${USERDBD_PIDFILE}"
-        eend $?
-    elif pgrep --ns $$ -f "elogind-userdbd" >/dev/null 2>&1; then
-        # Fallback: stop by name if the PID file is missing.
-        ebegin "Stopping elogind-userdbd (fallback)"
-        pkill --ns $$ -f "elogind-userdbd"
-        eend $?
-    fi
-
     ebegin "Stopping elogind"
 
     start-stop-daemon --stop --quiet \
