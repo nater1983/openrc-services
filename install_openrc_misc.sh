@@ -63,7 +63,7 @@ install -Dm644 "${_gentoo_uri}/app-emulation/libvirt/files/libvirtd.confd-r5" "$
 install -Dm755 "${_gentoo_uri}/app-emulation/libvirt/files/libvirtd.init-r19" "${DESTDIR}/${SYSCONFDIR}/init.d/libvirtd"
 install -Dm755 "${_gentoo_uri}/app-emulation/libvirt/files/virtlockd.init-r2" "${DESTDIR}/${SYSCONFDIR}/init.d/virtlockd"
 install -Dm755 "${_gentoo_uri}/app-emulation/libvirt/files/virtlogd.init-r2" "${DESTDIR}/${SYSCONFDIR}/init.d/virtlogd"
-install -Dm644 "${_gentoo_uri}/sys-process/dcron/files/dcron.confd" "${DESTDIR}/${SYSCONFDIR}/conf.d/dcron"
+#install -Dm644 "${_gentoo_uri}/sys-process/dcron/files/dcron.confd" "${DESTDIR}/${SYSCONFDIR}/conf.d/dcron"
 install -Dm755 "${_gentoo_uri}/sys-process/dcron/files/dcron.init" "${DESTDIR}/${SYSCONFDIR}/init.d/dcron"
 install -Dm644 "${_gentoo_uri}/app-admin/sysklogd/files/sysklogd.confd3" "${DESTDIR}/${SYSCONFDIR}/conf.d/sysklogd"
 install -Dm755 "${_gentoo_uri}/app-admin/sysklogd/files/sysklogd.rc10" "${DESTDIR}/${SYSCONFDIR}/init.d/sysklogd"
