@@ -1,6 +1,6 @@
+
 #!/sbin/openrc-run
-# Copyright 1999-2019 Gentoo Authors
-# Distributed under the terms of the GNU General Public License v2
+# /etc/init.d/crond - start/stop the cron daemon
 
 description="Cron daemon"
 
@@ -9,8 +9,10 @@ if [ -r /etc/default/crond ]; then
     . /etc/default/crond
 fi
 
-: "${PATH:=/usr/local/sbin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/bin}"
-export PATH
+command="/usr/sbin/crond"
+command_args="${CROND_OPTS}"
+command_background="yes"
+pidfile="/run/crond.pid"
 
 depend()
 {
@@ -18,24 +20,33 @@ depend()
     provide cron
 }
 
-start()
-{
-    ebegin "Starting ${SVCNAME}"
-    /usr/sbin/crond ${CROND_OPTS}
+start_pre() {
+    checkpath --directory --mode 1777 /run/cron
+}
+
+start() {
+    ebegin "Starting crond"
+
+    if pgrep --ns $$ --euid root -f "^/usr/sbin/crond" >/dev/null 2>&1; then
+        eend 0 "crond is already running"
+        return 0
+    fi
+
+    start_pre || return 1
+
+    start-stop-daemon --start \
+        --exec "${command}" \
+        -- ${command_args}
+
     eend $?
 }
 
-stop()
-{
-    ebegin "Stopping ${SVCNAME}"
+stop() {
+    ebegin "Stopping crond"
 
-    start-stop-daemon --stop --quiet \
-        --pidfile /var/run/crond.pid \
-        --exec /usr/sbin/crond
+    start-stop-daemon --stop \
+        --exec "${command}" \
+        --retry TERM/5
 
-    local ret=$?
-
-    rm -f /var/run/crond.pid
-
-    eend ${ret}
+    eend $?
 }
