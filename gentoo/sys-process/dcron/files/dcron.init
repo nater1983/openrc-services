@@ -25,7 +25,7 @@ start_pre() {
 }
 
 start() {
-    ebegin "Starting crond"
+    ebegin "Starting ${SVCNAME}"
 
     if pgrep --ns $$ --euid root -f "^/usr/sbin/crond" >/dev/null 2>&1; then
         eend 0 "crond is already running"
@@ -42,7 +42,7 @@ start() {
 }
 
 stop() {
-    ebegin "Stopping crond"
+    ebegin "Stopping ${SVCNAME}"
 
     start-stop-daemon --stop \
         --exec "${command}" \
