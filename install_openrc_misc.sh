@@ -82,7 +82,7 @@ install -Dm644 "misc/conf.d/clamd.conf-r1" "${DESTDIR}/${SYSCONFDIR}/conf.d/clam
 install -Dm755 "misc/init.d/clamd.initd-r6" "${DESTDIR}/${SYSCONFDIR}/init.d/clamd"
 install -Dm755 "misc/init.d/avahi-dnsconfd.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/avahi-dnsconfd"
 install -Dm755 "misc/init.d/avahi-daemon.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/avahi-daemon"
-install -Dm644 "misc/conf.d/consolefont.conf" "${DESTDIR}/${SYSCONFDIR}/conf.d/consolefont"
+#install -Dm644 "misc/conf.d/consolefont.conf" "${DESTDIR}/${SYSCONFDIR}/conf.d/consolefont"
 install -Dm755 "misc/init.d/consolefont.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/consolefont"
 install -Dm644 "misc/conf.d/devfs.conf" "${DESTDIR}/${SYSCONFDIR}/conf.d/devfs"
 install -Dm755 "misc/init.d/devfs.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/devfs"
