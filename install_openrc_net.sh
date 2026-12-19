@@ -36,7 +36,7 @@ install -Dm755 "${_gentoo_uri}/net-fs/nfs-utils/files/rpc.idmapd.initd" "${DESTD
 install -Dm755 "${_gentoo_uri}/net-fs/nfs-utils/files/rpc.pipefs.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/rpc.pipefs"
 install -Dm755 "${_gentoo_uri}/net-fs/nfs-utils/files/rpc.statd.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/rpc.statd"
 install -Dm755 "${_gentoo_uri}/net-fs/nfs-utils/files/rpc.svcgssd.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/rpc.svcgssd"
-install -Dm644 "${_gentoo_uri}/net-misc/ntp/files/ntpd.confd" "${DESTDIR}/${SYSCONFDIR}/conf.d/ntpd"
+#install -Dm644 "${_gentoo_uri}/net-misc/ntp/files/ntpd.confd" "${DESTDIR}/${SYSCONFDIR}/conf.d/ntpd"
 install -Dm755 "${_gentoo_uri}/net-misc/ntp/files/ntpd.rc-r1" "${DESTDIR}/${SYSCONFDIR}/init.d/ntpd"
 install -Dm644 "${_gentoo_uri}/net-misc/ntp/files/ntp-client.confd" "${DESTDIR}/${SYSCONFDIR}/conf.d/ntp-client"
 install -Dm755 "${_gentoo_uri}/net-misc/ntp/files/ntp-client.rc" "${DESTDIR}/${SYSCONFDIR}/init.d/ntp-client"
