@@ -1,20 +1,54 @@
 #!/sbin/openrc-run
-# Copyright 1999-2020 Gentoo Authors
-# Distributed under the terms of the GNU General Public License, v2 or later
+# Slackware syslogd service
 
-extra_started_commands="reload"
-pidfile="/run/${RC_SVCNAME}.pid"
+description="System logging daemon"
+
 command="/usr/sbin/syslogd"
-command_background="true"
-command_args="-F ${SYSLOGD}"
+pidfile="/run/syslogd.pid"
+
+# Load Slackware configuration.
+if [ -r /etc/default/syslogd ]; then
+    . /etc/default/syslogd
+fi
 
 depend() {
-	need clock hostname
-	provide logger
+    need clock hostname
+    provide logger
+}
+
+start() {
+    ebegin "Starting syslogd"
+    if [ -x "$command" ]; then
+        "$command" $SYSLOGD_OPTS -F -P "$pidfile"
+        eend $?
+    else
+        eerror "$command not found"
+        eend 1
+    fi
+}
+
+stop() {
+    ebegin "Stopping syslogd"
+    if [ -r "$pidfile" ]; then
+        start-stop-daemon --stop --pidfile "$pidfile" --signal TERM
+        ret=$?
+        eend "$ret"
+    else
+        eend 0 "syslogd is not running"
+    fi
+}
+
+restart() {
+    stop
+    start
 }
 
 reload() {
-	ebegin "Reloading configuration"
-	start-stop-daemon --signal HUP --pidfile ${pidfile}
-	eend $?
+    ebegin "Reloading syslogd configuration"
+    if [ -r "$pidfile" ]; then
+        start-stop-daemon --signal HUP --pidfile "$pidfile"
+        eend $?
+    else
+        eend 1 "syslogd is not running"
+    fi
 }
