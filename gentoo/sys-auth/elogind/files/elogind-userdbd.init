@@ -1,0 +1,47 @@
+#!/sbin/openrc-run
+# Elogind user database daemon
+
+description="Elogind user database daemon"
+
+command="/lib64/elogind/elogind-userdbd"
+pidfile="/run/elogind-userdbd.pid"
+
+depend() {
+    need dbus
+    need elogind
+}
+
+start_pre() {
+    if [ ! -x "${command}" ]; then
+        eerror "elogind-userdbd executable not found: ${command}"
+        return 1
+    fi
+
+    rm -f "${pidfile}"
+}
+
+start() {
+    ebegin "Starting elogind-userdbd"
+
+    start-stop-daemon --start \
+        --exec "${command}" \
+        --background \
+        --make-pidfile \
+        --pidfile "${pidfile}"
+
+    eend $?
+}
+
+stop() {
+    ebegin "Stopping elogind-userdbd"
+
+    start-stop-daemon --stop \
+        --exec "${command}" \
+        --pidfile "${pidfile}" \
+        --retry TERM/5
+
+    local ret=$?
+    rm -f "${pidfile}"
+
+    eend ${ret}
+}

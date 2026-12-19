@@ -1,0 +1,40 @@
+#!/sbin/openrc-run
+
+command="/usr/libexec/rtkit-daemon"
+command_background="yes"
+capabilities="cap_sys_nice,cap_dac_read_search,cap_sys_chroot,cap_setgid,cap_setuid"
+pidfile="/run/$RC_SVCNAME.pid"
+
+depend() {
+    need dbus
+}
+
+start_post() {
+    local i pid
+
+    for i in $(seq 1 30); do
+        pid=$(pgrep -xo rtkit-daemon)
+
+        if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+            printf '%s\n' "$pid" > "$pidfile"
+            return 0
+        fi
+
+        sleep 0.1
+    done
+
+    eerror "rtkit-daemon failed to start"
+    return 1
+}
+
+stop_pre() {
+    local pid
+
+    if [ -r "$pidfile" ]; then
+        pid=$(cat "$pidfile")
+
+        if [ -n "$pid" ] && ! kill -0 "$pid" 2>/dev/null; then
+            rm -f "$pidfile"
+        fi
+    fi
+}

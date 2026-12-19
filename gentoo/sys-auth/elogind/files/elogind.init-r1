@@ -3,25 +3,56 @@
 # Distributed under the terms of the GNU General Public License v2
 
 depend() {
-	need dbus
+    need dbus
+    need cgroups
 
-	# Make sure elogind is up before xdm starts any dm
-	before xdm
+    # Make sure elogind is up before xdm starts any dm
+    before xdm
 
-	use logger
+    use logger
 }
 
 start() {
-	ebegin "Starting elogind"
+    if [ -x "${ELOGIND_EXEC}" ]; then
+        checkpath -d -m 0755 /run/user
 
-	start-stop-daemon --start --quiet \
-		--pidfile "${ELOGIND_PIDFILE}" \
-		--exec "${ELOGIND_EXEC}" -- --daemon
-	eend $?
+        if [ ! -d /run/systemd ]; then
+            checkpath -d -m 0755 /run/elogind
+            checkpath -d -m 0755 /sys/fs/cgroup/elogind
+
+            if [ -L /run/systemd ]; then
+                rm -f /run/systemd
+            elif [ -e /run/systemd ]; then
+                eerror "/run/systemd exists and is not a directory"
+                return 1
+            fi
+
+            if [ -L /sys/fs/cgroup/systemd ]; then
+                rm -f /sys/fs/cgroup/systemd
+            elif [ -e /sys/fs/cgroup/systemd ]; then
+                eerror "/sys/fs/cgroup/systemd exists and is not a directory"
+                return 1
+            fi
+
+            ln -s elogind /run/systemd || return 1
+            ln -s elogind /sys/fs/cgroup/systemd || return 1
+        fi
+
+        ebegin "Starting elogind"
+
+        start-stop-daemon --start --quiet \
+            --pidfile "${ELOGIND_PIDFILE}" \
+            --exec "${ELOGIND_EXEC}" -- --daemon
+
+        eend $?
+    fi
 }
 
 stop() {
-	ebegin "Stopping elogind"
-	start-stop-daemon --stop --quiet --pidfile "${ELOGIND_PIDFILE}"
-	eend $?
+    ebegin "Stopping elogind"
+
+    start-stop-daemon --stop --quiet \
+        --pidfile "${ELOGIND_PIDFILE}"
+
+    eend $?
 }
