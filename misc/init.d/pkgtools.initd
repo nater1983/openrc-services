@@ -1,0 +1,32 @@
+#!/sbin/openrc-run
+# Mount tmpfs on the Slackware pkgtools temporary directory.
+
+description="Mounts tmpfs on the pkgtools temporary directory"
+
+depend() {
+    before localmount
+    keyword -prefix
+}
+
+start() {
+    ebegin "Mounting tmpfs on /var/lib/pkgtools/setup/tmp"
+
+    if [ ! -d /var/lib/pkgtools/setup/tmp ]; then
+        eend 0 "Directory does not exist"
+        return 0
+    fi
+
+    if mountpoint -q /var/lib/pkgtools/setup/tmp; then
+        eend 0 "Already mounted"
+        return 0
+    fi
+
+    mount -t tmpfs -o mode=0700 tmpfs /var/lib/pkgtools/setup/tmp
+    eend $?
+}
+
+stop() {
+    ebegin "Unmounting pkgtools temporary directory"
+    umount /var/lib/pkgtools/setup/tmp
+    eend $?
+}
