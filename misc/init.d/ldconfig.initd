@@ -1,0 +1,19 @@
+#!/sbin/openrc-run
+# Update shared library links.
+
+description="Updates shared library links"
+
+depend() {
+    before local
+    keyword -prefix
+}
+
+start() {
+    if [ -x /sbin/ldconfig ]; then
+        ebegin "Updating shared library links"
+        /sbin/ldconfig
+        eend $?
+    else
+        einfo "ldconfig not found"
+    fi
+}
