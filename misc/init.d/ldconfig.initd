@@ -4,6 +4,7 @@
 description="Updates shared library links"
 
 depend() {
+    need localmount
     before hostname
     keyword -prefix
 }
