@@ -1,0 +1,24 @@
+#!/sbin/openrc-run
+# Slackware DKMS autoinstaller
+
+description="Rebuilds registered DKMS kernel modules"
+
+depend() {
+    before modules
+    keyword -prefix
+}
+
+start() {
+    ebegin "Checking for DKMS modules"
+
+    if [ -x /usr/lib/dkms/dkms_autoinstaller ]; then
+        if /bin/ls /var/lib/dkms/* >/dev/null 2>&1; then
+            /usr/lib/dkms/dkms_autoinstaller start
+            eend $?
+        else
+            eend 0 "No DKMS modules registered"
+        fi
+    else
+        eend 0 "DKMS autoinstaller not installed"
+    fi
+}
