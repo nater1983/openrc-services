@@ -1,0 +1,23 @@
+#!/sbin/openrc-run
+# Update kernel module dependencies.
+
+description="Updates kernel module dependencies"
+
+depend() {
+    before modules
+    keyword -prefix
+}
+
+start() {
+    RELEASE=$(uname -r)
+
+    ebegin "Updating kernel module dependencies for $RELEASE"
+
+    if [ -e "/lib/modules/$RELEASE/modules.dep" ]; then
+        /sbin/depmod --quick
+    else
+        /sbin/depmod --all
+    fi
+
+    eend $?
+}
