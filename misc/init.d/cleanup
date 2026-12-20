@@ -1,0 +1,33 @@
+#!/sbin/openrc-run
+# Slackware temporary-file and stale-lock cleanup
+
+description="Cleans stale locks and temporary files"
+
+depend() {
+    after localmount
+    keyword -prefix
+}
+
+start() {
+    ebegin "Cleaning stale locks and temporary files"
+
+    # Remove stale locks and junk files.
+    /bin/rm -f \
+        /var/lock/* \
+        /var/spool/uucp/LCK..* \
+        /tmp/.X*lock \
+        /tmp/.X11-unix/* \
+        2>/dev/null
+
+    # Remove stale hunt sockets.
+    if [ -r /tmp/hunt ] || [ -r /tmp/hunt.stats ]; then
+        einfo "Removing stale hunt sockets from /tmp"
+        /bin/rm -f /tmp/hunt*
+    fi
+
+    # Ensure basic filesystem permissions.
+    chmod 755 / 2>/dev/null
+    chmod 1777 /tmp /var/tmp
+
+    eend $?
+}
