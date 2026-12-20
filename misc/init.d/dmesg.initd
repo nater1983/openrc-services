@@ -1,0 +1,27 @@
+
+#!/sbin/openrc-run
+# Save kernel messages to /var/log/dmesg.
+
+description="Saves kernel messages to /var/log/dmesg"
+
+depend() {
+    after localmount
+    keyword -prefix
+}
+
+start() {
+    ebegin "Saving kernel messages to /var/log/dmesg"
+
+    if [ -r /proc/sys/kernel/dmesg_restrict ]; then
+        if [ "$(cat /proc/sys/kernel/dmesg_restrict)" = "1" ]; then
+            touch /var/log/dmesg
+            chmod 640 /var/log/dmesg
+        fi
+    else
+        touch /var/log/dmesg
+        chmod 644 /var/log/dmesg
+    fi
+
+    /bin/dmesg -s 65536 > /var/log/dmesg
+    eend $?
+}
