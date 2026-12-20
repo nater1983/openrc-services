@@ -96,6 +96,7 @@ install -Dm755 "misc/init.d/spice-vdagentd.initd" "${DESTDIR}/${SYSCONFDIR}/init
 install -Dm755 "misc/init.d/dkms.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/dkms"
 install -Dm755 "misc/init.d/pkgtools.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/pkgtools"
 install -Dm755 "misc/init.d/cleanup.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/cleanup"
+install -Dm755 "misc/init.d/depmod.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/depmod"
 
 #install -Dm755 "${_gentoo_uri}/app-crypt/mit-krb5/files/mit-krb5kadmind.initd-r1" "${DESTDIR}/${SYSCONFDIR}/init.d/krb5kadmind"
 #install -Dm755 "${_gentoo_uri}/app-crypt/mit-krb5/files/mit-krb5kdc.initd-r1" "${DESTDIR}/${SYSCONFDIR}/init.d/krb5kdc"
