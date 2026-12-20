@@ -73,17 +73,9 @@ setup_dm() {
 			command=/usr/sbin/entrance
 			pidfile=/run/entrance.pid
 			;;
-		gdm|gnome)
-			# gdm-3 and above has different paths
-			if [ -f /usr/sbin/gdm ]; then
+		gdm)
 				command=/usr/sbin/gdm
 				pidfile=/run/gdm/gdm.pid
-				start_stop_daemon_args="--background"
-			else
-				command=/usr/bin/gdm
-				pidfile=/run/gdm.pid
-			fi
-			[ "${RC_UNAME}" != "Linux" ] && name=gdm-binary
 			;;
 		greetd)
 			command=/usr/bin/greetd
