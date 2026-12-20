@@ -8,6 +8,7 @@ command_args="$sddm_opts"
 
 depend() {
 	provide display-manager
+    after elogind
 	need dbus localmount
 }
 
