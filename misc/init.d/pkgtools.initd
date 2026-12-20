@@ -24,9 +24,3 @@ start() {
     mount -t tmpfs -o mode=0700 tmpfs /var/lib/pkgtools/setup/tmp
     eend $?
 }
-
-stop() {
-    ebegin "Unmounting pkgtools temporary directory"
-    umount /var/lib/pkgtools/setup/tmp
-    eend $?
-}
