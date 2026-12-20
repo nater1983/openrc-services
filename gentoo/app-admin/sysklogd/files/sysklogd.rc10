@@ -19,7 +19,7 @@ depend() {
 start() {
     ebegin "Starting syslogd"
     if [ -x "$command" ]; then
-        "$command" $SYSLOGD_OPTS -F -P "$pidfile"
+        "$command" $SYSLOGD_OPTS -P "$pidfile"
         eend $?
     else
         eerror "$command not found"
