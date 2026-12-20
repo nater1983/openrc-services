@@ -4,7 +4,7 @@
 description="Updates shared library links"
 
 depend() {
-    before local
+    before hostname
     keyword -prefix
 }
 
