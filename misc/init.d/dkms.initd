@@ -5,7 +5,6 @@ description="Rebuilds registered DKMS kernel modules"
 
 depend() {
     need depmod
-    need localmount
     before modules
     keyword -prefix
 }
