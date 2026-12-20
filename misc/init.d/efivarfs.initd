@@ -1,0 +1,48 @@
+#!/sbin/openrc-run
+
+description="Mount the EFI variables filesystem"
+
+depend()
+{
+    need localmount
+    before bootmisc
+    keyword -docker -podman -lxc -openvz -prefix -systemd-nspawn -uml -vserver -xenu -wsl
+}
+
+start()
+{
+    if [ ! -d /sys/firmware/efi/efivars ]; then
+        ebegin "EFI variables filesystem is not supported"
+        eend 0
+        return 0
+    fi
+
+    if mountpoint -q /sys/firmware/efi/efivars; then
+        ebegin "EFI variables filesystem is already mounted"
+        eend 0
+        return 0
+    fi
+
+    if [ -r /etc/default/efivarfs ]; then
+        . /etc/default/efivarfs
+    else
+        EFIVARFS=rw
+    fi
+
+    case "${EFIVARFS}" in
+        rw)
+            ebegin "Mounting EFI variables filesystem read-write"
+            mount -o rw -t efivarfs none /sys/firmware/efi/efivars
+            eend $?
+            ;;
+        ro)
+            ebegin "Mounting EFI variables filesystem read-only"
+            mount -o ro -t efivarfs none /sys/firmware/efi/efivars
+            eend $?
+            ;;
+        *)
+            ebegin "Skipping EFI variables filesystem mount (EFIVARFS=${EFIVARFS})"
+            eend 0
+            ;;
+    esac
+}
