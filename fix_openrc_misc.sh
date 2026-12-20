@@ -29,8 +29,8 @@ _p1='s|/usr/sbin|/sbin|g'
 sed -e "${_p1}" -i "${DESTDIR}/${SYSCONFDIR}/init.d/haveged"
 
 # ntpd
-_p1='s| -u ntp:ntp||'
-sed -e "${_p1}" -i "${DESTDIR}/${SYSCONFDIR}/conf.d/ntpd"
+#_p1='s| -u ntp:ntp||'
+#sed -e "${_p1}" -i "${DESTDIR}/${SYSCONFDIR}/conf.d/ntpd"
 
 # vboxservice
 _p1='s|vboxguest-service|VBoxService|'
