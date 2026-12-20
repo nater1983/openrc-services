@@ -65,7 +65,7 @@ install -Dm755 "${_gentoo_uri}/app-emulation/libvirt/files/virtlockd.init-r2" "$
 install -Dm755 "${_gentoo_uri}/app-emulation/libvirt/files/virtlogd.init-r2" "${DESTDIR}/${SYSCONFDIR}/init.d/virtlogd"
 #install -Dm644 "${_gentoo_uri}/sys-process/dcron/files/dcron.confd" "${DESTDIR}/${SYSCONFDIR}/conf.d/dcron"
 install -Dm755 "${_gentoo_uri}/sys-process/dcron/files/dcron.init" "${DESTDIR}/${SYSCONFDIR}/init.d/dcron"
-install -Dm644 "${_gentoo_uri}/app-admin/sysklogd/files/sysklogd.confd3" "${DESTDIR}/${SYSCONFDIR}/conf.d/sysklogd"
+#install -Dm644 "${_gentoo_uri}/app-admin/sysklogd/files/sysklogd.confd3" "${DESTDIR}/${SYSCONFDIR}/conf.d/sysklogd"
 install -Dm755 "${_gentoo_uri}/app-admin/sysklogd/files/sysklogd.rc10" "${DESTDIR}/${SYSCONFDIR}/init.d/sysklogd"
 install -Dm644 "misc/conf.d/sendmail.confd" "${DESTDIR}/${SYSCONFDIR}/conf.d/sendmail"
 install -Dm755 "${_gentoo_uri}/mail-mta/sendmail/files/sendmail" "${DESTDIR}/${SYSCONFDIR}/init.d/sendmail"
