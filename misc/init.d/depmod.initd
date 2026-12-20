@@ -4,8 +4,6 @@
 description="Updates kernel module dependencies"
 
 depend() {
-    after root
-    need localmount
     before modules
     keyword -prefix
 }
