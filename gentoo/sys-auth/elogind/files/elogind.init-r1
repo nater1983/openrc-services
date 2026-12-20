@@ -7,7 +7,7 @@ depend() {
     need cgroups
 
     # Make sure elogind is up before xdm starts any dm
-    before xdm
+    before display-manager
 
     use logger
 }
