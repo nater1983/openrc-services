@@ -100,6 +100,8 @@ install -Dm755 "misc/init.d/depmod.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/depmo
 install -Dm755 "misc/init.d/ldconfig.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/ldconfig"
 install -Dm755 "misc/init.d/dmesg.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/dmesg"
 install -Dm755 "misc/init.d/efivarfs.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/efivarfs"
+install -Dm644 "misc/conf.d/seatd.confd" "${DESTDIR}/${SYSCONFDIR}/conf.d/seatd"
+install -Dm755 "misc/init.d/seatd.initd" "${DESTDIR}/${SYSCONFDIR}/init.d/seatd"
 
 #install -Dm755 "${_gentoo_uri}/app-crypt/mit-krb5/files/mit-krb5kadmind.initd-r1" "${DESTDIR}/${SYSCONFDIR}/init.d/krb5kadmind"
 #install -Dm755 "${_gentoo_uri}/app-crypt/mit-krb5/files/mit-krb5kdc.initd-r1" "${DESTDIR}/${SYSCONFDIR}/init.d/krb5kdc"
